@@ -102,9 +102,11 @@ test('node-forge patch follows the installed graph and refuses an unreviewed ver
   writeFileSync(dependency, JSON.stringify({ name: 'node-forge', version: '1.4.0' }))
   applySecurityPatches(root, source)
   assert.equal(JSON.parse(readFileSync(manifest)).pnpm.patchedDependencies['node-forge@1.4.0'], '.nuxtjp-security/node-forge-1.4.0.patch')
-  writeFileSync(dependency, JSON.stringify({ name: 'node-forge', version: '1.4.2' }))
-  applySecurityPatches(root, source)
-  assert.equal(JSON.parse(readFileSync(manifest)).pnpm.patchedDependencies['node-forge@1.4.0'], undefined)
+  for (const version of ['1.4.2', '1.4.4']) {
+    writeFileSync(dependency, JSON.stringify({ name: 'node-forge', version }))
+    applySecurityPatches(root, source)
+    assert.equal(JSON.parse(readFileSync(manifest)).pnpm.patchedDependencies['node-forge@1.4.0'], undefined)
+  }
   writeFileSync(manifest, JSON.stringify({}))
   applySecurityPatches(root, source)
   assert.equal(JSON.parse(readFileSync(manifest)).pnpm.patchedDependencies['node-forge@1.4.0'], undefined)

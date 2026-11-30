@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const { installedDependencies } = require('./resolved-dependency.cjs');
 const packageSelector = /^((?:@[a-z0-9._-]+\/)?[a-z0-9._-]+)(?:@(0|[1-9][0-9]{0,3}))?$/;
 const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
+const reviewedNodeForgeVersions = Object.freeze(['1.4.0', '1.4.2', '1.4.4']);
 function selection(selector) {
   const match = packageSelector.exec(selector);
   if (!match) throw new Error('Unreviewed dependency selector');
@@ -56,4 +57,4 @@ function verifyInstalledPolicy(root, policy, options = {}) {
   checkVersions(policy, observed);
   return observed;
 }
-module.exports = { requirements, validateOverrides, checkVersions, verifyInstalledPolicy };
+module.exports = { requirements, validateOverrides, checkVersions, verifyInstalledPolicy, reviewedNodeForgeVersions };
