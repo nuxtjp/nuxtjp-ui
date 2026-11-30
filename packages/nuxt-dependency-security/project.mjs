@@ -51,7 +51,7 @@ export function applySecurityPatches(project, source) {
   const activeSimpleGit = resolver.installedDependencies(root, 'simple-git', undefined, { allowMissing: true }).length > 0
   const forge = resolver.installedDependencies(root, 'node-forge', undefined, { allowMissing: true })
   const forgeVersions = forge.map(path => parseJson(regular(path)).version)
-  if (forgeVersions.some(version => !['1.4.0', '1.4.2'].includes(version))) {
+  if (forgeVersions.some(version => !versionPolicy.reviewedNodeForgeVersions.includes(version))) {
     throw new Error('Dependency version changed; review its security patch')
   }
   const activeForge = forgeVersions.includes('1.4.0')

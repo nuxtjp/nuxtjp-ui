@@ -4,6 +4,7 @@ const { createRequire } = require('node:module');
 const { generateKeyPairSync, sign, privateEncrypt, constants } = require('node:crypto');
 const path = require('node:path');
 const fs = require('node:fs');
+const { reviewedNodeForgeVersions } = require('./version-policy.cjs');
 const graphOptions = process.env.NUXTJP_SECURITY_PROJECTS
   ? { projects: JSON.parse(process.env.NUXTJP_SECURITY_PROJECTS) } : {};
 function dependency(name, version) {
@@ -34,7 +35,7 @@ test('deep brace, parenthesis and caller AST inputs reject before stack exhausti
 test('RSA verifier accepts standard signatures and rejects extra or malformed DigestAlgorithm elements', context => {
   if (!forgeManifests.length) { context.skip('No active node-forge: RSA regression is not applicable'); return; }
   for (const manifest of forgeManifests) {
-  assert.ok(['1.4.0', '1.4.2'].includes(JSON.parse(fs.readFileSync(manifest, 'utf8')).version), 'Unreviewed node-forge version');
+  assert.ok(reviewedNodeForgeVersions.includes(JSON.parse(fs.readFileSync(manifest, 'utf8')).version), 'Unreviewed node-forge version');
   const forge = createRequire(manifest)('node-forge');
   const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const publicKey = forge.pki.publicKeyFromPem(keys.publicKey.export({ type: 'spki', format: 'pem' }));

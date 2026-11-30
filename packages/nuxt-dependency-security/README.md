@@ -17,8 +17,9 @@ pnpm audit --json
 
 The preset requires an installed Nuxt host with the selected braces target. The
 node-forge and simple-git patches apply only when their exact reviewed targets are
-active. Node-forge 1.4.2 uses its upstream implementation and is checked by the
-same RSA regressions; 1.4.0 still needs the backport. Absence is not a reason to install an unused package. Present targets still require the reviewed fixed
+active. Use node-forge 1.4.4 for fresh graphs. Existing 1.4.2 graphs use their
+upstream implementation and run the same RSA regressions. Version 1.4.0 still
+uses the exact backport. Keep optional dependencies absent when unused. Present targets still require the reviewed fixed
 versions and malformed/escaping graphs fail closed. A bare core-only library
 graph does not need these backports.
 Use an initial install with `--ignore-scripts` before configuring a new host.

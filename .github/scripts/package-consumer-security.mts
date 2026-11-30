@@ -3,6 +3,9 @@ import { mkdtempSync, writeFileSync, readFileSync, cpSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { once } from 'node:events'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 import { verifyAuditReport } from '@nuxtjp/dependency-security'
 
 // Exercise every shipped backport in the independent security consumer,
@@ -19,9 +22,24 @@ const run = args => {
  process.stderr.write(result.stderr ?? '')
  assert.equal(result.status, 0, args.join(' '))
 }
-writeFileSync(join(project, 'package.json'), JSON.stringify({ private: true, type: 'module',
- packageManager: 'pnpm@10.29.3', ...(helperInput ? {pnpm: {overrides: {'@nuxtjp/dependency-security': `file:${resolve(helperInput)}`}}} : {}), dependencies: { ...(helperInput ? {'@nuxtjp/dependency-security': `file:${resolve(helperInput)}`} : {}), [name]: `file:${resolve(input)}`,
- 'simple-git': '4.0.2', nuxt: '4.6.2', vue: '3.5.44', '@nuxt/ui': '4.12.0', '@nuxt/icon': '2.5.1', typescript: '5.9.3', 'vue-tsc': '3.2.8' } }, null, 2))
+const helper = helperInput ? { '@nuxtjp/dependency-security': `file:${resolve(helperInput)}` } : {}
+writeFileSync(join(project, 'package.json'), JSON.stringify({
+ private: true,
+ type: 'module',
+ packageManager: 'pnpm@10.29.3',
+ pnpm: {
+  overrides: {
+   ...helper,
+   // Archiver 8.0.0 still selects readdir-glob 3.x, which resolves affected minimatch.
+   'archiver@8.0.0>readdir-glob': '4.0.0'
+  }
+ },
+ dependencies: {
+  ...helper, [name]: `file:${resolve(input)}`, 'simple-git': '4.0.2',
+  nuxt: '4.6.4', vue: '3.5.44', '@nuxt/ui': '4.12.0', '@nuxt/icon': '2.5.1',
+  typescript: '5.9.3', 'vue-tsc': '3.2.8'
+ }
+}, null, 2))
 run([...pm, 'install', '--no-frozen-lockfile', '--ignore-scripts'])
 run(['node', `node_modules/${name}/security/apply.mjs`, '--project-root', '.', '--apply'])
 run([...pm, 'install', '--no-frozen-lockfile', '--ignore-scripts'])
@@ -39,6 +57,24 @@ writeFileSync(join(project, 'dependency-audit.json'), JSON.stringify(report, nul
 verifyAuditReport(project, report)
 console.log(JSON.stringify({ versionOnlyAudit: report.metadata.vulnerabilities,
  backportsVerifiedByRegressions: policy.backportedAdvisories, report: 'dependency-audit.json' }))
+
+// Exercise the archiver call path affected by the scoped dependency override.
+const consumerRequire = createRequire(join(project, 'package.json'))
+const nuxtRequire = createRequire(consumerRequire.resolve('nuxt/package.json'))
+const serverRequire = createRequire(nuxtRequire.resolve('@nuxt/nitro-server/package.json'))
+const nitroRequire = createRequire(serverRequire.resolve('nitropack/package.json'))
+const { ZipArchive } = await import(pathToFileURL(nitroRequire.resolve('archiver')).href)
+const archiveInput = mkdtempSync(join(project, 'archive-input-'))
+writeFileSync(join(archiveInput, 'include.txt'), 'include')
+writeFileSync(join(archiveInput, 'exclude.md'), 'exclude')
+const archive = new ZipArchive()
+const entries: string[] = []
+archive.on('entry', (entry: { name: string }) => entries.push(entry.name))
+const archiveFinished = once(archive, 'end')
+archive.resume()
+archive.glob('*.txt', { cwd: archiveInput })
+await Promise.all([archive.finalize(), archiveFinished])
+assert.deepEqual(entries, ['include.txt'])
 
 // A successful advisory scan alone is insufficient: exercise an actual application with devtools.
 if (name === '@nuxtjp/localized-site') {
