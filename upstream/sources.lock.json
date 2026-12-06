@@ -9,9 +9,9 @@
       "title": "デジタル庁デザインシステムβ版",
       "authority": "Digital Agency, Government of Japan",
       "url": "https://design.digital.go.jp/dads/",
-      "checkedAt": "2026-10-23",
-      "publishedAt": "2026-10-21",
-      "observedVersion": "2.18.2",
+      "checkedAt": "2026-12-05",
+      "publishedAt": "2026-11-27",
+      "observedVersion": "2.18.3",
       "license": "PDL-1.0 plus DADS attribution notices",
       "status": "current",
       "reviewRequired": true,
@@ -19,7 +19,7 @@
         {
           "type": "contains-text",
           "url": "https://design.digital.go.jp/dads/",
-          "expected": "デジタル庁デザインシステムβ版 v2.18.2</h1>"
+          "expected": "デジタル庁デザインシステムβ版 v2.18.3</h1>"
         }
       ],
       "notes": "Observed document version; implementation baseline and planned component coverage are separately retained."
@@ -65,10 +65,10 @@
       "id": "dads-markdown",
       "title": "DADS documentation and accessibility guidelines (Markdown)",
       "authority": "Digital Agency, Government of Japan",
-      "url": "https://design.digital.go.jp/dads/dads-markdown-20261021.zip",
-      "checkedAt": "2026-10-23",
-      "publishedAt": "2026-10-21",
-      "observedVersion": "20261021",
+      "url": "https://design.digital.go.jp/dads/dads-markdown-20261127.zip",
+      "checkedAt": "2026-12-05",
+      "publishedAt": "2026-11-27",
+      "observedVersion": "20261127",
       "license": "PDL-1.0 plus DADS attribution notices",
       "status": "current",
       "reviewRequired": true,
@@ -76,7 +76,7 @@
         {
           "type": "contains-text",
           "url": "https://design.digital.go.jp/dads/resources/",
-          "expected": "href=\"/dads/dads-markdown-20261021.zip\""
+          "expected": "href=\"/dads/dads-markdown-20261127.zip\""
         }
       ],
       "notes": "Observed and hashed the current official Markdown archive as documentation reference. No wholesale document/component adoption or implementation-baseline promotion is inferred."
@@ -154,8 +154,8 @@
       "observedVersion": "2.0.0",
       "compatibilityThrough": "DADS Figma 2.18.2 (pinned README statement)",
       "license": "MIT",
-      "status": "current",
-      "notes": "Consumes the integrity-verified published v4 artifact built from tokens 2.1.0. Removed legacy utilities are documented; upstream compatibility is not application accessibility certification.",
+      "status": "compatibility-lag",
+      "notes": "Consumes the integrity-verified published v4 artifact built from tokens 2.1.0. Removed legacy utilities are documented; upstream compatibility is not application accessibility certification. The publisher reports compatibility through DADS 2.18.2, below the observed DADS 2.18.3 documentation; consumed theme unchanged.",
       "reviewRequired": true,
       "probes": [
         {
@@ -177,16 +177,16 @@
       "title": "DADS HTML example components",
       "authority": "digital-go-jp",
       "url": "https://github.com/digital-go-jp/design-system-example-components-html",
-      "checkedAt": "2026-10-23",
+      "checkedAt": "2026-12-05",
       "license": "MIT",
       "status": "reference-only",
-      "notes": "Complete fixed-head applicability review: docs/governance/upstream-reviews/2026-10-23-theme-v2.json. Reference only; no HTML custom elements or React runtime is imported.",
+      "notes": "Reference-only review: docs/governance/upstream-reviews/2026-12-05-dads-references.json. No example code or runtime dependency is imported.",
       "reviewRequired": true,
       "probes": [
         {
           "type": "github-head",
           "url": "https://api.github.com/repos/digital-go-jp/design-system-example-components-html/commits/main",
-          "expected": "caa50d731cf515cfa5eae0093121f11ac5299235"
+          "expected": "bd70c65891c50cdea00897baebb7f269d3635cb6"
         }
       ]
     },
