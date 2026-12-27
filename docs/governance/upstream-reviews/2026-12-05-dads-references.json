@@ -1,0 +1,26 @@
+{
+  "reviewDate": "2026-12-05",
+  "site": {
+    "url": "https://design.digital.go.jp/dads/",
+    "observedVersion": "2.18.3"
+  },
+  "markdown": {
+    "url": "https://design.digital.go.jp/dads/dads-markdown-20261127.zip",
+    "sha256": "a615792d1ddcf0f27e21e0a744e92436329f41db8ecf1c5d47365fb5b58d01f9",
+    "entries": 145
+  },
+  "html": {
+    "base": "caa50d731cf515cfa5eae0093121f11ac5299235",
+    "head": "bd70c65891c50cdea00897baebb7f269d3635cb6",
+    "commits": 19,
+    "changedFiles": 85,
+    "disposition": "reference-only"
+  },
+  "implementationBaselineChanged": false,
+  "coveragePromoted": false,
+  "decisions": [
+    "No runtime adoption. Keep the verified Tailwind theme 2.0.0 and its stated compatibility through DADS 2.18.2.",
+    "Global opacity and sans fallback changes are already captured in the verified theme review.",
+    "Button examples, disclosure spacing, menu opener color, chip label flex sizing and the new notice block are inputs for planned components only."
+  ]
+}
